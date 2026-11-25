@@ -1,64 +1,19 @@
 import { useState, useEffect } from 'react';
 import {
-  ClipboardList,
   ExternalLink,
   FileText,
-  Image as ImageIcon,
   X,
   Loader2,
 } from 'lucide-react';
-import electionBannerImg from '@/assets/images/election_notice_banner.webp';
-import electionNoticeImg from '@/assets/images/election_notice_banner1.webp';
+import electionBannerImg from '@/assets/images/alumni_meet_modal.png';
 import { createWithdrawal } from '@/api/withdrawal.api';
 
 const electionDocuments = {
-  electionNotice: {
-    title: 'Election Notice',
-    type: 'image',
-    url: electionNoticeImg,
-    downloadName: 'election_notice_banner1.webp',
-  },
-  participationList: {
-    title: 'Participation List',
-    type: 'pdf',
-    url: `${import.meta.env.BASE_URL}final nomination 25.pdf`,
-    downloadName: 'final nomination 25.pdf',
-  },
-  scrutinyList: {
-    title: 'Scrutiny List',
-    type: 'pdf',
-    url: `${import.meta.env.BASE_URL}Nomination list after Scrutiny.pdf`,
-    downloadName: 'Nomination list after Scrutiny.pdf',
-  },
-  finalNominationsList: {
-    title: 'Final Nominations List',
-    type: 'pdf',
-    url: `${import.meta.env.BASE_URL}final Nominations 28 oct2026.pdf`,
-    downloadName: 'final Nominations 28 oct2026.pdf',
-  },
-  voterDirectory: {
-    title: 'Voter-Directory',
-    type: 'pdf',
-    url: `${import.meta.env.BASE_URL}Voter-Directory (3).pdf`,
-    downloadName: 'Voter-Directory (3).pdf',
-  },
-  votingGuide: {
-    title: 'Voting Guide',
-    type: 'pdf',
-    url: `${import.meta.env.BASE_URL}PPT_compressed.pdf`,
-    downloadName: 'PPT_compressed.pdf',
-  },
-  electionResult: {
-    title: 'Election Result 2026-2028',
-    type: 'pdf',
-    url: `${import.meta.env.BASE_URL}Election Result - 2026-2028.pdf`,
-    downloadName: 'Election Result - 2026-2028.pdf',
-  },
   agmAgenda: {
-    title: 'Agenda for upcoming AGM',
+    title: 'Schedule of GCAAA Meet & GBM Agenda 28 11 2026.pdf',
     type: 'pdf',
-    url: `${import.meta.env.BASE_URL}AGM Agenda 05 11 2026.pdf`,
-    downloadName: 'AGM Agenda 05 11 2026.pdf',
+    url: `${import.meta.env.BASE_URL}Schedule of GCAAA Meet & GBM Agenda 28 11 2026.pdf`,
+    downloadName: 'Schedule of GCAAA Meet & GBM Agenda 28 11 2026.pdf',
   },
 };
 
@@ -245,71 +200,13 @@ export const ElectionNominationModal = () => {
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-2 p-3 sm:p-3.5 bg-gradient-to-r from-neutral-950 via-neutral-900 to-neutral-950 border-t border-neutral-800 shrink-0">
-          <button
-            onClick={() => setSelectedDocument(electionDocuments.electionNotice)}
-            className="flex items-center justify-center gap-2 rounded-lg border border-blue-400/40 bg-blue-950/60 px-2 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-blue-900/70"
-          >
-            <ImageIcon className="h-4 w-4 shrink-0" />
-            Election Notice
-          </button>
-          <button
-            onClick={() => openElectionDocument(electionDocuments.participationList)}
-            className="flex items-center justify-center gap-2 rounded-lg border border-red-400/40 bg-red-950/60 px-2 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-red-900/70"
-          >
-            <FileText className="h-4 w-4 shrink-0" />
-            Participation List
-          </button>
-          <button
-            onClick={() => openElectionDocument(electionDocuments.scrutinyList)}
-            className="flex items-center justify-center gap-2 rounded-lg border border-red-400/40 bg-red-950/60 px-2 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-red-900/70"
-          >
-            <ClipboardList className="h-4 w-4 shrink-0" />
-            Scrutiny List
-          </button>
-          <button
-            onClick={() => setSelectedDocument({ type: 'form', title: 'Withdrawal Form' })}
-            className="flex items-center justify-center gap-2 rounded-lg border border-neutral-500/60 bg-neutral-800 px-2 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-neutral-700"
-          >
-            <FileText className="h-4 w-4 shrink-0" />
-            Withdrawal Form
-          </button>
-          <button
-            onClick={() => openElectionDocument(electionDocuments.finalNominationsList)}
-            className="flex items-center justify-center gap-2 rounded-lg border border-red-400/40 bg-red-950/60 px-2 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-red-900/70"
-          >
-            <FileText className="h-4 w-4 shrink-0" />
-            Final Nominations
-          </button>
-          <button
-            onClick={() => openElectionDocument(electionDocuments.votingGuide)}
-            className="flex items-center justify-center gap-2 rounded-lg border border-red-400/40 bg-red-950/60 px-2 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-red-900/70"
-          >
-            <FileText className="h-4 w-4 shrink-0" />
-            Voting Guide
-          </button>
-          <button
-            onClick={() => openElectionDocument(electionDocuments.voterDirectory)}
-            className="flex items-center justify-center gap-2 rounded-lg border border-red-400/40 bg-red-950/60 px-2 py-2.5 text-[11px] sm:text-xs font-bold text-white transition-colors hover:bg-red-900/70"
-          >
-            <FileText className="h-4 w-4 shrink-0" />
-            Voter Directory (30-Oct-26)
-          </button>
-          <button
-            onClick={() => openElectionDocument(electionDocuments.electionResult)}
-            className="flex items-center justify-center gap-2 rounded-lg border border-green-700 bg-green-900 px-2 py-2.5 text-[11px] sm:text-xs font-bold text-white transition-colors hover:bg-green-800 hover:text-green-50"
-          >
-            <FileText className="h-4 w-4 shrink-0" />
-            Election Result 2026-28
-          </button>
-          
-          {/* 👇 Yahan col-span-2 add kiya hai full width ke liye 👇 */}
+        <div className="p-3 sm:p-3.5 bg-gradient-to-r from-neutral-950 via-neutral-900 to-neutral-950 border-t border-neutral-800 shrink-0">
           <button
             onClick={() => openElectionDocument(electionDocuments.agmAgenda)}
-            className="col-span-2 flex items-center justify-center gap-2 rounded-lg border border-blue-400/40 bg-blue-950/60 px-2 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-blue-900/70"
+            className="flex w-full items-center justify-center gap-2 rounded-lg border border-red-500 bg-red-700 px-3 py-2.5 text-center text-xs sm:text-sm font-bold text-white transition-colors hover:bg-red-800"
           >
             <FileText className="h-4 w-4 shrink-0" />
-            Agenda for upcoming AGM
+            {electionDocuments.agmAgenda.title}
           </button>
 
         </div>
@@ -356,16 +253,6 @@ export const ElectionNominationModal = () => {
                 </button>
               </div>
             </div>
-
-            {selectedDocument.type === 'image' && (
-              <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-neutral-900 p-3">
-                <img
-                  src={electionNoticeImg}
-                  alt="GCAAA Election Notice"
-                  className="max-h-[calc(92vh-110px)] max-w-full object-contain"
-                />
-              </div>
-            )}
 
             {selectedDocument.type === 'pdf' && (
               <>

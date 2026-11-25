@@ -80,6 +80,24 @@ export const PublicationsPage = () => {
     }
   };
 
+  // metrics.yearSpan se saare years nikalne ka helper
+const getYearOptions = () => {
+  const span = metrics?.yearSpan || '';
+  // "2013 – 2027" ya "2013 - 2027" dono handle karega
+  const match = span.match(/(\d{4})\s*[–-]\s*(\d{4})/);
+  if (!match) return [];
+
+  const start = Number(match[1]);
+  const end = Number(match[2]);
+
+  const years = [];
+  // Descending order (latest first) — dropdown ke liye best
+  for (let y = end; y >= start; y--) {
+    years.push(y);
+  }
+  return years;
+};
+
   return (
     <div className="w-full bg-neutral-50 text-neutral-900 min-h-screen pb-24 font-sans">
       {/* ========================================================
@@ -135,40 +153,28 @@ export const PublicationsPage = () => {
             </div>
           </div>
 
-          {/* Line 2: Backend-driven Filter Editions Bar */}
-          <div className="flex flex-wrap items-center justify-start gap-2 pt-1">
-            <span className="text-xs uppercase tracking-wider text-neutral-500 font-bold mr-1">
-              Filter Editions:
-            </span>
-            {filterTabs.map((tab) => {
-              const isActive = activeFilter === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  onClick={() => setActiveFilter(tab.key)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border flex items-center gap-1.5 ${
-                    isActive
-                      ? 'bg-[#B70D2B] text-white border-[#B70D2B] shadow-sm'
-                      : 'bg-neutral-100 hover:bg-red-50 hover:text-red-700 hover:border-red-300 border-neutral-200 text-neutral-700'
-                  }`}
-                >
-                  <span>{tab.label}</span>
-                  {typeof tab.count === 'number' && (
-                    <span
-                      className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                        isActive
-                          ? 'bg-white/20 text-white'
-                          : 'bg-neutral-200 text-neutral-700'
-                      }`}
-                    >
-                      {tab.count}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
+          {/* Line 2: Year Filter Dropdown */}
+<div className="flex flex-wrap items-center justify-start gap-2 pt-1">
+  <label
+    htmlFor="yearFilter"
+    className="text-xs uppercase tracking-wider text-neutral-500 font-bold mr-1"
+  >
+    Filter Year:
+  </label>
+  <select
+    id="yearFilter"
+    value={activeFilter}
+    onChange={(e) => setActiveFilter(e.target.value)}
+    className="px-3.5 py-1.5 rounded-lg text-xs font-bold border border-neutral-200 bg-neutral-100 hover:bg-red-50 hover:text-red-700 hover:border-red-300 text-neutral-700 cursor-pointer transition-all focus:outline-none focus:ring-2 focus:ring-red-300"
+  >
+    <option value="all">All Editions</option>
+    {getYearOptions().map((year) => (
+      <option key={year} value={year}>
+        {year} Edition
+      </option>
+    ))}
+  </select>
+</div>
         </div>
 
         {errorMsg && (
