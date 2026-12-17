@@ -88,18 +88,18 @@ export const ExecutiveCommitteeSection = ({ activeSection }) => {
       image: generalSecretaryImg,
     },
     {
-      role: "Treasurer",
-      name: "Ar. Ashutosh Verma",
-      phone: "9415106890",
-      email: "ar.ashutoshverma@gmail.com",
-      image: treasurerImg,
-    },
-    {
       role: "Joint Secretary",
       name: "Ar. Anjaneya Sharma",
       phone: "9452907110",
       email: "sharma.anjaneya@foaaktu.ac.in",
       image: jointSecretaryImg,
+    },
+    {
+      role: "Treasurer",
+      name: "Ar. Ashutosh Verma",
+      phone: "9415106890",
+      email: "ar.ashutoshverma@gmail.com",
+      image: treasurerImg,
     },
   ];
 
@@ -111,7 +111,7 @@ export const ExecutiveCommitteeSection = ({ activeSection }) => {
       image: ecAnupamaImg,
     },
     {
-      name: "Ar. Mohd. Nadeem",
+      name: "Ar. Md. Nadeem",
       phone: "9311156226",
       email: "ar.md.nadeem@gmail.com",
       image: ecNadeemImg,
@@ -140,6 +140,7 @@ export const ExecutiveCommitteeSection = ({ activeSection }) => {
       email: "tiwarihimanshu2763@gmail.com",
       image: ecHimanshuImg,
     },
+    /*
     {
       name: "Ar. Harish Tripathi",
       phone: "9811045628",
@@ -200,6 +201,7 @@ export const ExecutiveCommitteeSection = ({ activeSection }) => {
       email: "ichshipra@gmail.com",
       image: null,
     },
+    */
   ];
 
   const convenors = [
@@ -246,16 +248,16 @@ export const ExecutiveCommitteeSection = ({ activeSection }) => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
               {officeBearers.map((person, idx) => (
                 <div
                   key={idx}
-                  className="group bg-white rounded-2xl border border-neutral-200/90 shadow-sm hover:shadow-xl hover:border-[#B70D2B]/40 transition-all duration-300 overflow-hidden flex flex-col justify-between text-center hover:-translate-y-1"
+                  className="group bg-white rounded-2xl border border-neutral-200/90 shadow-sm hover:shadow-xl hover:border-[#B70D2B]/40 transition-all duration-300 overflow-hidden flex flex-col justify-between text-center hover:-translate-y-1 min-w-0"
                 >
                   {/* Top decorative bar */}
                   <div className="h-2 w-full bg-gradient-to-r from-neutral-900 via-[#B70D2B] to-red-600" />
 
-                  <div className="p-6 sm:p-7 flex-1 flex flex-col items-center">
+                  <div className="p-5 flex-1 flex flex-col items-center min-w-0">
                     <MemberAvatar
                       name={person.name}
                       image={person.image}
@@ -315,7 +317,7 @@ export const ExecutiveCommitteeSection = ({ activeSection }) => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
               {executiveMembers.map((member, idx) => (
                 <div
                   key={idx}
