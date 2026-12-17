@@ -4,7 +4,7 @@ import { Navbar } from '@/components/common/Navbar';
 import { Footer } from '@/components/common/Footer';
 import { FloatingSidePills } from '@/components/common/FloatingSidePills';
 // import { DharoharInviteModal } from '@/components/common/DharoharInviteModal';
-import { ElectionNominationModal } from '@/components/common/ElectionNominationModal';
+// import { ElectionNominationModal } from '@/components/common/ElectionNominationModal';
 
 export const MainLayout = () => {
   const { pathname, search } = useLocation();
@@ -20,8 +20,8 @@ export const MainLayout = () => {
         <FloatingSidePills />
         {/* Dharohar Invite Banner Popup (commented out) */}
         {/* <DharoharInviteModal /> */}
-        {/* Election Nomination Popup */}
-        {pathname === '/' && <ElectionNominationModal />}
+        {/* Election Nomination Popup (commented out) */}
+        {/* {pathname === '/' && <ElectionNominationModal />} */}
       </div>
       <main className="flex-1 print:p-0 print:m-0">
         <Outlet />
