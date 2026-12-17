@@ -1,6 +1,15 @@
 import { Phone, Mail, Shield, Award, Users } from "lucide-react";
-import p2 from "@/assets/images/p-2.webp";
-import p3 from "@/assets/images/p-3.webp";
+import presidentImg from "@/assets/images/1 President - Ranjan Shukla.jpg";
+import vicePresidentImg from "@/assets/images/2 Vice President - Vishal Gulati.jpg";
+import generalSecretaryImg from "@/assets/images/3 General Secretary - Shashank Misra.JPG";
+import treasurerImg from "@/assets/images/4 Treasurer - Ashutosh Verma.png";
+import jointSecretaryImg from "@/assets/images/5b Jt Sec Anjaneya Sharma Col.JPG";
+import ecAnupamaImg from "@/assets/images/1 EC Anupama Bharti.jpg";
+import ecNadeemImg from "@/assets/images/2 EC Nadeem.jpg";
+import ecSubhashImg from "@/assets/images/3 EC Subhash Chandra.jpg";
+import ecRahulImg from "@/assets/images/4 EC Rahul Kardam.png";
+import ecAyushiImg from "@/assets/images/5 EC Ayushi Rawat.png";
+import ecHimanshuImg from "@/assets/images/6 EC Himanshu Tiwari.jpg";
 
 const formatPhone = (phone = '') => {
   const number = String(phone).replace(/\D/g, '');
@@ -38,7 +47,7 @@ const MemberAvatar = ({ name, image, size = "lg", className = "mb-2" }) => {
           <img
             src={image}
             alt={name}
-            className="w-full h-full rounded-full object-cover bg-white border-2 border-white"
+            className="w-full h-full rounded-full object-cover object-top bg-white border-2 border-white"
           />
         ) : (
           <div className="w-full h-full rounded-full bg-gradient-to-br from-neutral-900 via-neutral-800 to-[#B70D2B] text-white font-black flex items-center justify-center border-2 border-white tracking-tight shadow-inner">
@@ -59,35 +68,78 @@ export const ExecutiveCommitteeSection = ({ activeSection }) => {
   const officeBearers = [
     {
       role: "President",
-      name: "Ar. Anupam Mittal",
-      phone: "9415010301",
-      email: "anupam@arinem.com",
-      image: p2,
+      name: "Ar. Ranjan Shukla",
+      phone: "9335913115",
+      email: "visionarchitectslko@gmail.com",
+      image: presidentImg,
     },
     {
-      role: "General Secretary",
+      role: "Vice President",
       name: "Ar. Vishal Gulati",
       phone: "9415025946",
       email: "sakaar10@yahoo.co.in",
-      image: p3,
+      image: vicePresidentImg,
     },
     {
-      role: "Treasurer",
-      name: "Ar. Avnish Gangwar",
-      phone: "9415089038",
-      email: "avanisharchi@gmail.com",
-      image: null,
-    },
-    {
-      role: "Joint Secretary",
+      role: "General Secretary",
       name: "Ar. Shashank Misra",
       phone: "8588869222",
       email: "shashankmisra222@gmail.com",
-      image: null,
+      image: generalSecretaryImg,
+    },
+    {
+      role: "Treasurer",
+      name: "Ar. Ashutosh Verma",
+      phone: "9415106890",
+      email: "ar.ashutoshverma@gmail.com",
+      image: treasurerImg,
+    },
+    {
+      role: "Joint Secretary",
+      name: "Ar. Anjaneya Sharma",
+      phone: "9452907110",
+      email: "sharma.anjaneya@foaaktu.ac.in",
+      image: jointSecretaryImg,
     },
   ];
 
   const executiveMembers = [
+    {
+      name: "Ar. Anupama Bharti",
+      phone: "9792714037",
+      email: "anupama28aug@gmail.com",
+      image: ecAnupamaImg,
+    },
+    {
+      name: "Ar. Mohd. Nadeem",
+      phone: "9311156226",
+      email: "ar.md.nadeem@gmail.com",
+      image: ecNadeemImg,
+    },
+    {
+      name: "Ar. Subhash Chandra",
+      phone: "9616513488",
+      email: "creativechandra89@gmail.com",
+      image: ecSubhashImg,
+    },
+    {
+      name: "Ar. Rahul Kardam",
+      phone: "9457772181",
+      email: "rahul.kardam@gmail.com",
+      image: ecRahulImg,
+    },
+    {
+      name: "Ar. Ayushi Rawat",
+      phone: "8173955555",
+      email: "rawat.ayushi@gmail.com",
+      image: ecAyushiImg,
+    },
+    {
+      name: "Ar. Himanshu Tiwari",
+      phone: "7055484812",
+      email: "tiwarihimanshu2763@gmail.com",
+      image: ecHimanshuImg,
+    },
     {
       name: "Ar. Harish Tripathi",
       phone: "9811045628",
@@ -134,12 +186,6 @@ export const ExecutiveCommitteeSection = ({ activeSection }) => {
       name: "Ar. Devesh Mani Tripathi",
       phone: "9335210024",
       email: "thinkdevesh@gmail.com",
-      image: null,
-    },
-    {
-      name: "Ar. Anjaneya Sharma",
-      phone: "9452907110",
-      email: "sharma.anjaneya@foaaktu.ac.in",
       image: null,
     },
     {

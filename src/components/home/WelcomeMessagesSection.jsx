@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Quote, ArrowRight } from 'lucide-react';
 import p1 from '@/assets/images/p-1.webp';
-import p2 from '@/assets/images/p-2.webp';
-import p3 from '@/assets/images/p-3.webp';
+import presidentImg from '@/assets/images/1 President - Ranjan Shukla.jpg';
+import generalSecretaryImg from '@/assets/images/3 General Secretary - Shashank Misra.JPG';
 
 export const WelcomeMessagesSection = () => {
   const messages = [
@@ -15,17 +15,17 @@ export const WelcomeMessagesSection = () => {
         'I take great pride that, our Institute continues to grow steadily in student enrolment, faculty strength, academic excellence, campus-facilitated learning, and institutional resources. We take pride in our achievements and remain steadfast in our vision for the future.\n\nI invite our alumni, students, faculty & industry partners to join hands as we move together towards a brighter and more promising future.',
     },
     {
-      name: 'Ar. Anupam Mittal',
+      name: 'Ar. Ranjan Shukla',
       title: 'President, GCAAA',
-      image: p2,
+      image: presidentImg,
       roleBadge: 'President',
       quote:
         "Since it's formation in 2013, GCAAA has grown into a vibrant alumni community, earning recognition, creating meaningful impact and proudly carrying forward the legacy of our alma mater beyond architecture.\n\nDharohar 2026 celebrates this journey and the bond that unites us. I warmly invite all our alumni to join the celebration and make this occasion truly memorable.",
     },
     {
-      name: 'Ar. Vishal Gulati',
+      name: 'Ar. Shashank Misra',
       title: 'General Secretary, GCAAA',
-      image: p3,
+      image: generalSecretaryImg,
       roleBadge: 'General Secretary',
       quote:
         'Our alumni are our extended family and our strategic strength for networking and expanding horizons within India and abroad. In recent years, our North, West, South, and Overseas chapters of the alumni network have been actively coming together to provide strength to our GCAAA family.\n\nWe take pride in our annual GBMs and welcome you all for this fun-filled event to connect with each other.',
@@ -69,7 +69,7 @@ export const WelcomeMessagesSection = () => {
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="w-20 h-20 sm:w-28 sm:h-28 rounded-full object-cover border-4 border-[#B70D2B] p-0.5 sm:p-1 shadow-lg"
+                      className="w-20 h-20 sm:w-28 sm:h-28 rounded-full object-cover object-top border-4 border-[#B70D2B] p-0.5 sm:p-1 shadow-lg"
                     />
                     <span className="absolute -bottom-1 -right-1 bg-[#B70D2B] text-white text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-tighter shadow">
                       {item.roleBadge}
